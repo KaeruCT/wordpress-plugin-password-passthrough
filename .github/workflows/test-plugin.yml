@@ -1,0 +1,22 @@
+name: Test plugin
+
+on:
+  push:
+    branches:
+      - '**'
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check PHP syntax
+        run: |
+          php -l password-url-passthrough.php
+          php -l tests/test-password-url-passthrough.php
+
+      - name: Run plugin tests
+        run: php tests/test-password-url-passthrough.php
